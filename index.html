@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevenses: a biscuit tin puzzle for iPhone</title>
+<meta name="description" content="Elevenses is a biscuit tin puzzle for iPhone. Drop biscuits in, merge the matching ones, and work your way up from a crumb to a teapot. No adverts, no timers, no lives.">
+<meta name="claude:search" content="Website for Elevenses, a biscuit tin merge puzzle game for iPhone. Shows the eleven biscuits, how the game plays, its accessibility settings and support details, with a small tin you can set off. Custard yellow and raspberry, with small faced biscuits.">
+<meta name="theme-color" content="#ffd24a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b0819" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://elevenses.info/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elevenses">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://elevenses.info/">
+<meta property="og:title" content="Elevenses: a biscuit tin puzzle for iPhone">
+<meta property="og:description" content="Elevenses is a biscuit tin puzzle for iPhone. Drop biscuits in, merge the matching ones, and work your way up from a crumb to a teapot. No adverts, no timers, no lives.">
+<meta property="og:image" content="https://elevenses.info/art/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Elevenses logo above a row of biscuits with faces and a smiling teapot. A biscuit tin puzzle for your tea break.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="art/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="art/app-icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hero" id="top">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Main"><ul role="list">
+      <li><a href="#how">How it plays</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#support">Support</a></li>
+    </ul></nav>
+    <div class="hero-grid">
+      <div>
+        <h1><img src="art/logo.svg" alt="Elevenses" width="535" height="140"></h1>
+        <p class="tagline">A biscuit tin puzzle for your tea break</p>
+        <p class="lead">Drop biscuits into the tin. When two of the same kind touch, they merge into the next one up. Keep going and you’ll reach the teapot.</p>
+        <div class="get">
+          <!-- At launch: remove the "Coming soon" line and wrap the badge in <a href="App Store address">. Don't alter Apple's artwork. -->
+          <p>Coming soon to iPhone</p>
+          <img class="badge" src="art/app-store-badge.svg" alt="Download on the App Store" width="162" height="54">
+        </div>
+      </div>
+      <section class="demo" aria-label="Try a chain reaction">
+        <div class="tin" aria-hidden="true">
+          <div class="columns"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pieces" id="pieces">
+          <span class="piece" data-t="10" style="--c:1;--r:0"><img src="art/biscuit-10.svg" alt="" width="64" height="64"></span>
+          <span class="piece" data-t="4" style="--c:1;--r:1"><img src="art/biscuit-4.svg" alt="" width="64" height="64"></span>
+          <span class="piece" data-t="5" style="--c:1;--r:2"><img src="art/biscuit-5.svg" alt="" width="64" height="64"></span>
+          <span class="piece" data-t="6" style="--c:1;--r:3"><img src="art/biscuit-6.svg" alt="" width="64" height="64"></span>
+          <span class="piece" data-t="7" style="--c:2;--r:0"><img src="art/biscuit-7.svg" alt="" width="64" height="64"></span>
+          <span class="piece" data-t="3" style="--c:2;--r:1"><img src="art/biscuit-3.svg" alt="" width="64" height="64"></span>
+          <span class="piece" data-t="2" style="--c:2;--r:2"><img src="art/biscuit-2.svg" alt="" width="64" height="64"></span>
+          <span class="piece" data-t="1" style="--c:2;--r:3"><img src="art/biscuit-1.svg" alt="" width="64" height="64"></span>
+          <span class="piece" data-t="8" style="--c:3;--r:0"><img src="art/biscuit-8.svg" alt="" width="64" height="64"></span>
+          <span class="piece" data-t="9" style="--c:3;--r:1"><img src="art/biscuit-9.svg" alt="" width="64" height="64"></span>
+          </div>
+        </div>
+        <p id="caption" role="status">There’s one crumb in this tin. What happens if you drop another on top?</p>
+        <button type="button" id="drop" hidden>Drop the crumb</button>
+      </section>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="band tin-red" aria-labelledby="biscuits-h">
+    <div class="wrap">
+      <h2 id="biscuits-h">Two crumbs make a shortbread</h2>
+      <p class="lead">Two shortbreads make a digestive, and so on. There are eleven to meet, in this order.</p>
+      <ol class="biscuits" role="list">
+        <li><img src="art/biscuit-1.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Crumb</strong> Where it all begins.</div></li>
+        <li><img src="art/biscuit-2.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Shortbread</strong> Buttery, crumbly, brilliant.</div></li>
+        <li><img src="art/biscuit-3.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Digestive</strong> Sensible. Dependable. Round.</div></li>
+        <li><img src="art/biscuit-4.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Custard cream</strong> Fancy on both sides.</div></li>
+        <li><img src="art/biscuit-5.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Bourbon</strong> Looks glum. Tastes great.</div></li>
+        <li><img src="art/biscuit-6.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Jam ring</strong> All heart, that one.</div></li>
+        <li><img src="art/biscuit-7.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Pink wafer</strong> Light as a feather.</div></li>
+        <li><img src="art/biscuit-8.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Gingerbread person</strong> Ready to run!</div></li>
+        <li><img src="art/biscuit-9.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Fondant fancy</strong> Dressed for a party.</div></li>
+        <li><img src="art/biscuit-10.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Battenberg</strong> Perfectly square.</div></li>
+        <li><img src="art/biscuit-11.svg" alt="" width="64" height="64" loading="lazy"><div><strong>Teapot</strong> Time for a proper brew!</div></li>
+      </ol>
+    </div>
+  </section>
+  <section class="band cream" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">Thirty levels, then the endless tin</h2>
+      <p class="lead">Each level asks for certain biscuits. Make them before the tin fills up. If it does fill up, try again as often as you like. For something without a finish line, the endless tin is all about your best score.</p>
+      <ul class="helpers" role="list">
+        <li><span class="pic"><img src="art/saucer.svg" alt="" width="64" height="64" loading="lazy"></span><div><h3>Saucer</h3><p>Sets one biscuit aside for later, so an awkward one doesn’t have to go in the tin.</p></div></li>
+        <li><span class="pic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12L10 26l14 14M10 26h28a14 14 0 0 1 0 28H26"/></svg></span><div><h3>Undo</h3><p>Takes back your last move. It’s always free.</p></div></li>
+        <li><span class="pic"><img src="art/mug.svg" alt="" width="64" height="64" loading="lazy"></span><div><h3>Dunk</h3><p>Takes the top biscuit out of a column and drops it in your tea. Your first cup is free.</p></div></li>
+        <li><span class="pic"><img src="art/thief.svg" alt="" width="64" height="64" loading="lazy"></span><div><h3>Biscuit Thief</h3><p>Eats every biscuit of one kind in the tin. Your first Thief is free too.</p></div></li>
+      </ul>
+    </div>
+  </section>
+  <section class="band teal" aria-labelledby="fair-h">
+    <div class="wrap split">
+      <div>
+        <h2 class="sr" id="fair-h">What you won’t find in the tin</h2>
+        <ul class="nots" role="list" style="margin-top:0">
+          <li>No adverts.</li>
+          <li>No timers.</li>
+          <li>No lives to run out.</li>
+          <li>No loot boxes.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="cheeses" aria-hidden="true"><span><img src="art/cheese-5.svg" alt="" width="64" height="64" loading="lazy"></span><span><img src="art/cheese-8.svg" alt="" width="64" height="64" loading="lazy"></span><span><img src="art/cheese-9.svg" alt="" width="64" height="64" loading="lazy"></span></div>
+        <p>Every level can be won without buying anything.</p>
+        <p>If you’d like extras, the Shop has more cups of tea, more Biscuit Thieves, and the Cheeseboard, which swaps the biscuits for cheeses. You can try the Cheeseboard free for one game. You always see the price, and exactly what you get, before you pay.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="accessibility" aria-labelledby="access-h">
+    <div class="wrap">
+      <h2 id="access-h">Made so more people can play</h2>
+      <p class="lead">Accessibility settings are part of the game. They’re always free.</p>
+      <ul class="ticks" role="list">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--accent)"/><path d="M6.5 12.5l3.8 3.8 7.2-8" fill="none" stroke="var(--on-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Every move is a tap on a column. There’s nothing to drag, and no rush.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--accent)"/><path d="M6.5 12.5l3.8 3.8 7.2-8" fill="none" stroke="var(--on-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>VoiceOver reads out the tin, what you’re holding and what just merged.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--accent)"/><path d="M6.5 12.5l3.8 3.8 7.2-8" fill="none" stroke="var(--on-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Numbers on the biscuits, so you can match them without relying on colour or shape.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--accent)"/><path d="M6.5 12.5l3.8 3.8 7.2-8" fill="none" stroke="var(--on-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>High contrast and dark mode.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--accent)"/><path d="M6.5 12.5l3.8 3.8 7.2-8" fill="none" stroke="var(--on-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Text that grows with your iPhone’s text size setting.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--accent)"/><path d="M6.5 12.5l3.8 3.8 7.2-8" fill="none" stroke="var(--on-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Reduce movement, for a calmer tin.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--accent)"/><path d="M6.5 12.5l3.8 3.8 7.2-8" fill="none" stroke="var(--on-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sound and vibration can each be switched off.</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--accent)"/><path d="M6.5 12.5l3.8 3.8 7.2-8" fill="none" stroke="var(--on-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Shorter VoiceOver announcements, once you know your way around.</li>
+      </ul>
+      <p class="after">Is something getting in your way? <a href="#support">Tell us</a>, and we’ll do our best to fix it.</p>
+    </div>
+  </section>
+  <section class="band cream" id="support" aria-labelledby="support-h">
+    <div class="wrap split top">
+      <div>
+        <h2 id="support-h">Support</h2>
+        <p class="lead">Stuck, or found a problem? Send us an email.</p>
+        <p class="email"><a href="mailto:hello@elevenses.info">hello@elevenses.info</a></p>
+        <p>It helps if you say which iPhone you have, and what you were doing when things went wrong.</p>
+      </div>
+      <div class="answers">
+        <div><h3>Which iPhones does it work on?</h3><p>Any iPhone with iOS 17 or later.</p></div>
+        <div><h3>Do I need the internet?</h3><p>No, only to use the Shop.</p></div>
+        <div><h3>How do I get the Cheeseboard back on a new iPhone?</h3><p>Open the menu, choose Shop, then “Restore purchases”. Cups of tea and Biscuit Thieves are used up as you play, so they can’t be restored this way.</p></div>
+        <div><h3>What happens if I delete the app?</h3><p>Your progress goes with it, along with any cups of tea and Thieves you have left. They’re saved on your iPhone, and come back only if you restore the iPhone from a backup.</p></div>
+        <div><h3>How do I ask for a refund?</h3><p>Apple takes the payments, so refunds go through them. Ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer"><ul role="list">
+      <li><a href="privacy.html">Privacy policy</a></li>
+      <li><a href="#support">Support</a></li>
+    </ul></nav>
+    <p>© 2026 Karl Goldstraw Ltd. Registered in England and Wales, company number 17447203.<br>Registered office: 66 Paul Street, London, EC2A 4NA</p>
+    <p>Apple, the Apple logo, iPhone and VoiceOver are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+<script src="tin.js"></script>
+</body>
+</html>
