@@ -21,6 +21,20 @@
     place();
     finished = false; button.textContent = 'Drop the crumb'; result.textContent = '';
   }
+  // Eighteen coloured crumbs, thrown out once. Decorative, and left out when the visitor prefers less movement.
+  function burst() {
+    const colours = ['#e5243f', '#1fc3b3', '#d18a3c', '#b88cf0', '#ff9dbd'], el = document.createElement('span');
+    el.className = 'burst';
+    for (let i = 0; i < 18; i++) {
+      const angle = i / 18 * 2 * Math.PI, crumb = document.createElement('i');
+      crumb.style.setProperty('--crumb', colours[i % colours.length]);
+      crumb.style.setProperty('--x', `${Math.cos(angle) * 230}px`);
+      crumb.style.setProperty('--y', `${Math.sin(angle) * 190 + 30}px`);
+      el.append(crumb);
+    }
+    box.append(el);
+    setTimeout(() => el.remove(), 1150);
+  }
   async function run() {
     const still = calm.matches, crumb = make(1);
     crumb.el.style.setProperty('--c', 2); crumb.el.style.setProperty('--r', 5.6);
@@ -35,10 +49,10 @@
       eaten.el.classList.add('gone');
       from.splice(from.indexOf(eaten), 1);
       picture(crumb, crumb.t + 1); place();
-      if (!still) { crumb.el.classList.add('pop'); await wait(360); crumb.el.classList.remove('pop'); }
+      if (crumb.t === 11) { crumb.el.classList.add('finale'); if (!still) burst(); }
+      if (!still) { if (crumb.t < 11) crumb.el.classList.add('pop'); await wait(360); crumb.el.classList.remove('pop'); }
       eaten.el.remove();
     }
-    crumb.el.classList.add('finale');
     finished = true; button.textContent = 'Fill the tin again'; result.textContent = 'Ten merges later, your crumb is a teapot.';
   }
   button.addEventListener('click', async () => {
