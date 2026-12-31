@@ -2,8 +2,8 @@
 // below it, and this layout is arranged so that one crumb sets off all ten merges and ends in a teapot.
 {
   const START = { 1: [10, 4, 5, 6], 2: [7, 3, 2, 1], 3: [8, 9] };
-  const box = document.getElementById('pieces'), button = document.getElementById('drop'), caption = document.getElementById('caption');
-  const ask = caption.textContent, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const box = document.getElementById('pieces'), button = document.getElementById('drop'), result = document.getElementById('result');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const wait = ms => new Promise(done => setTimeout(done, ms));
   let cols, busy = false, finished = false;
 
@@ -19,7 +19,7 @@
     box.textContent = '';
     cols = [0, 1, 2, 3, 4].map(c => (START[c] || []).map(make));
     place();
-    finished = false; button.textContent = 'Drop the crumb'; caption.textContent = ask;
+    finished = false; button.textContent = 'Drop the crumb'; result.textContent = '';
   }
   async function run() {
     const still = calm.matches, crumb = make(1);
@@ -39,7 +39,7 @@
       eaten.el.remove();
     }
     crumb.el.classList.add('finale');
-    finished = true; button.textContent = 'Fill the tin again'; caption.textContent = 'Ten merges later, your crumb is a teapot. Time for a proper brew!';
+    finished = true; button.textContent = 'Fill the tin again'; result.textContent = 'Ten merges later, your crumb is a teapot.';
   }
   button.addEventListener('click', async () => {
     if (busy) return;
